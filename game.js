@@ -33,7 +33,8 @@ var world = {
         this.canvas.width = WORLDWIDTH;
         this.canvas.height = WORLDHEIGHT;
         this.context = this.canvas.getContext("2d");
-        document.body.insertBefore(this.canvas, document.body.childNodes[0]);
+        //document.body.insertBefore(this.canvas, document.body.childNodes[0]);
+        document.body.appendChild(this.canvas);
         this.frameNo = 0;
         this.interval = setInterval(updateWorld, 20);
         //listeners
