@@ -3,7 +3,7 @@ const WORLDWIDTH = 1080;
 const WORLDHEIGHT = 720
 const PLAYERWIDTH = 30;
 const PLAYERHEIGHT = 30;
-const DEFAULTSPEED = 10;
+const DEFAULTSPEED = 2;
 const VALIDWIDTH = WORLDWIDTH - PLAYERWIDTH;
 const VALIDHEIGHT = WORLDHEIGHT - PLAYERHEIGHT;
 const BOUNDWIDTH = PLAYERWIDTH / 2;
@@ -13,6 +13,7 @@ let running = true;
 let playerXvalue = 0;
 let playerYvalue = 0;
 let speed = DEFAULTSPEED;
+let diagonalSpeed = DEFAULTSPEED / 2;
 let rotate = 0;
 let flipped = false;
 let keysPressed = {};
@@ -118,27 +119,56 @@ function handleOtherKeys(key){
 
 function handleMovement(key){   
     console.log('we here');
-    switch(key.key) {
-        case `w`:            
+    console.log(keysPressed);
+
+  switch(true) {
+        case (keysPressed['d'] && keysPressed['s']):
+            if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
+                character.y += diagonalSpeed;
+                character.x += diagonalSpeed;                
+            }
+            break;
+        case (keysPressed['a'] && keysPressed['s']):
+            if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
+                character.y+= diagonalSpeed;
+                character.x -= diagonalSpeed;                
+            }
+            break;
+        case (keysPressed['w'] && keysPressed['a']):
+            if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
+                character.y-= diagonalSpeed;
+                character.x -= diagonalSpeed;                
+            }
+            break;
+        case (keysPressed['w'] && keysPressed['d']):
+            if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
+                character.y-= diagonalSpeed;
+                character.x += diagonalSpeed;                
+            }
+            break;
+        case (key.key === 'w'):                     
             if((character.y - speed)  >= BOUNDHEIGHT){
                 character.y-= speed;                
             }
             break;
-        case `a`:              
+        case (keysPressed['a']):              
             if((character.x - speed) >= BOUNDWIDTH){
                 character.x-= speed;
             }
           break;
-        case `s`:
+        case (keysPressed['s']):
             if((character.y + speed) <= WORLDHEIGHT - BOUNDHEIGHT){
                character.y += speed; 
             }                    
           break;
-        case `d`: 
+        case (keysPressed['d']): 
             if((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH)){
                 character.x += speed;
             } 
-          break;        
+          break;
+          case (keysPressed['d'] && 'w'):
+            console.log("we going diagonal");
+            break;        
         default:
          break;
       } 
