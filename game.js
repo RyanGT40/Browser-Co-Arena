@@ -88,9 +88,9 @@ function trojan(width, height, color, x, y, type) {
         ctx.lineTo(this.targetX, this.targetY);
         ctx.stroke();
     }
-    this.setTarget = function(x, y){
-        this.targetX = x;
-        this.targetY = y;
+    this.setTarget = function(xx, yy){
+        this.targetX = xx;
+        this.targetY = yy;
         console.log(`target is at x:${x}  y:${y}`);
     
     }
