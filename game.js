@@ -121,7 +121,8 @@ function handleOtherKeys(key){
 function handleMovement(key){   
     console.log('we here');
     console.log(keysPressed);
-
+    console.log(Object.keys(keysPressed).length);
+    keysPressed.si
   switch(true) {
         case (keysPressed['d'] && keysPressed['s']):
             if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
