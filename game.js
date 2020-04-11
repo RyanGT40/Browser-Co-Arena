@@ -41,6 +41,7 @@ var world = {
         window.addEventListener('click',handleWorldClick);
         window.addEventListener('keyup', handleKeyUp);
         window.addEventListener('keydown',handleKeyDown);
+        window.addEventListener('contextmenu', handleWorldRightClick);
         //this.addEventListener('click',handleWorldClick);
         //this.addEventListener('keyup',handleKeyUp );
        // this.addEventListener('keydown',handleKeyDown);
@@ -64,6 +65,8 @@ function trojan(width, height, color, x, y, type) {
     this.moveAngle = 0;
     this.x = x;
     this.y = y;
+    this.targetX = null;
+    this.targetY = null;
     this.update = function () {
         ctx = world.context;
         ctx.save();
@@ -71,23 +74,48 @@ function trojan(width, height, color, x, y, type) {
         ctx.rotate(this.angle);
         ctx.fillStyle = color;
         ctx.fillRect(this.width / -2, this.height / -2, this.width, this.height);
+
         ctx.restore();
     }
     this.move = function () {        
         this.x += this.speed;
         this.y -= this.speed;
     }
+    this.attack = function() {
+        ctx = world.context;
+        ctx.beginPath();
+        ctx.moveTo(this.x,this.y);
+        ctx.lineTo(this.targetX, this.targetY);
+        ctx.stroke();
+    }
+    this.setTarget = function(x, y){
+        this.targetX = x;
+        this.targetY = y;
+        console.log(`target is at x:${x}  y:${y}`);
+    
+    }
+    this.clearTarget = function(){
+        this.targetX = null;
+        this.targety = null;
+    }
 }
 
 
 function updateWorld(){
     world.clear();
-    character.moveAngle = 90;
-   
+    character.moveAngle = 0;
     character.move();
+    character.clearTarget();
     character.update();
 }
 
+function handleWorldRightClick(event){
+    event.preventDefault();
+    console.log('you right clicked');
+    character.setTarget(event.clientX, event.clientY);
+    character.attack();
+    return false;
+}
 function handleWorldClick(event){
     
     //console.log('you clicked the world');
@@ -99,6 +127,7 @@ function handleWorldClick(event){
 function handleKeyDown(event){
   //  console.log(`you pressed the "${event.key}" key`);
     // add key to the array of pressed keys
+    event.preventDefault();
     keysPressed[event.key] = true;
    // console.log(keysPressed);
     if(event.key.match(/[wasd]/)){
@@ -132,44 +161,52 @@ function handleMovement(key){
                 character.y += diagonalSpeed;
                 character.x += diagonalSpeed;                
             }
+            character.angle = (135 * Math.PI / 180);
             break;
         case (keysPressed['a'] && keysPressed['s']):
             if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
                 character.y+= diagonalSpeed;
                 character.x -= diagonalSpeed;                
             }
+            character.angle = (225 * Math.PI / 180);
             break;
         case (keysPressed['w'] && keysPressed['a']):
             if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
                 character.y-= diagonalSpeed;
                 character.x -= diagonalSpeed;                
             }
+            character.angle = (315 * Math.PI / 180);
             break;
         case (keysPressed['w'] && keysPressed['d']):
             if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
                 character.y-= diagonalSpeed;
                 character.x += diagonalSpeed;                
             }
+            character.angle = (45 * Math.PI / 180);
             break;
         case (keysPressed['w'] ):                     
             if((character.y - speed)  >= BOUNDHEIGHT){
                 character.y-= speed;                
             }
+            character.angle = 0;
             break;
         case (keysPressed['a']):              
             if((character.x - speed) >= BOUNDWIDTH){
                 character.x-= speed;
             }
+            character.angle = (270 * Math.PI / 180);
           break;
         case (keysPressed['s']):
             if((character.y + speed) <= WORLDHEIGHT - BOUNDHEIGHT){
                character.y += speed; 
-            }                    
+            }    
+            character.angle = (180 * Math.PI / 180);                
           break;
         case (keysPressed['d']): 
             if((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH)){
                 character.x += speed;
             } 
+            character.angle = (90 * Math.PI / 180);
           break;
                  
         default:
