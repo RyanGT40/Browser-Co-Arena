@@ -90,17 +90,17 @@ function updateWorld(){
 
 function handleWorldClick(event){
     
-    console.log('you clicked the world');
+    //console.log('you clicked the world');
     //movement is only granted when you have focus on the world
     
 
     
 }
 function handleKeyDown(event){
-    console.log(`you pressed the "${event.key}" key`);
+  //  console.log(`you pressed the "${event.key}" key`);
     // add key to the array of pressed keys
     keysPressed[event.key] = true;
-    console.log(keysPressed);
+   // console.log(keysPressed);
     if(event.key.match(/[wasd]/)){
         //console.log(`you pressed w a s or d!`);
         handleMovement(event);
@@ -112,6 +112,7 @@ function handleKeyDown(event){
 }
 function handleKeyUp(event){
     delete keysPressed[event.key];
+    handleMovement(event);
 }
 
 function handleOtherKeys(key){
@@ -119,11 +120,13 @@ function handleOtherKeys(key){
 }    
 
 function handleMovement(key){   
-    console.log('we here');
+    console.log(key);
     console.log(keysPressed);
     console.log(Object.keys(keysPressed).length);
-    keysPressed.si
+    
   switch(true) {
+        case (keysPressed['a'] && keysPressed['d']):
+            break;
         case (keysPressed['d'] && keysPressed['s']):
             if(((character.y - speed)  >= BOUNDHEIGHT)&&((character.x + speed) <= (WORLDWIDTH - BOUNDWIDTH))){
                 character.y += diagonalSpeed;
@@ -148,7 +151,7 @@ function handleMovement(key){
                 character.x += diagonalSpeed;                
             }
             break;
-        case (key.key === 'w'):                     
+        case (keysPressed['w'] ):                     
             if((character.y - speed)  >= BOUNDHEIGHT){
                 character.y-= speed;                
             }
@@ -168,9 +171,7 @@ function handleMovement(key){
                 character.x += speed;
             } 
           break;
-          case (keysPressed['d'] && 'w'):
-            console.log("we going diagonal");
-            break;        
+                 
         default:
          break;
       } 
